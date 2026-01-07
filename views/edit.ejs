@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Booking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="booking-body">
+
+    <div class="form-container">
+        <h2>Update Reservation</h2>
+        
+        <form action="/bookings/update/<%= booking._id %>" method="POST">
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="guestName" value="<%= booking.guestName %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" value="<%= booking.email %>" required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Room (Current: <%= booking.roomType %>)</label>
+                <select name="roomType">
+                    <option value="Standard" <%= booking.roomType === 'Standard' ? 'selected' : '' %>>Standard Garden View</option>
+                    <option value="Premium" <%= booking.roomType === 'Premium' ? 'selected' : '' %>>Premium Sea View</option>
+                    <option value="Suite" <%= booking.roomType === 'Suite' ? 'selected' : '' %>>Royal Suite</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Check-in Date</label>
+                    <input type="date" name="checkInDate" value="<%= booking.checkInDate.toISOString().split('T')[0] %>" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Guests</label>
+                    <input type="number" name="guestsCount" min="1" max="5" value="<%= booking.guestsCount %>" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-gold" style="width: 100%;">UPDATE BOOKING</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="/bookings" style="color: #666; text-decoration: none; font-size: 0.9rem;">← Cancel</a>
+        </div>
+    </div>
+
+</body>
+</html>

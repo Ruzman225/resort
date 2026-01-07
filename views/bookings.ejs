@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Royal Sands</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="admin-body">
+
+    <div class="dashboard-container">
+        <h1 class="dashboard-title">Current Guest Reservations</h1>
+
+        <% if (bookings.length > 0) { %>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th>Guest Name</th>
+                        <th>Email</th> <th>Room Type</th>
+                        <th>Check-In</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+    <% bookings.forEach(function(booking) { %>
+        <tr>
+            <td><%= booking.guestName %></td>
+            <td><%= booking.email %></td>
+            <td>
+                <% if(booking.roomType === 'Premium') { %>
+                    <span style="color: #D4AF37; font-weight: bold;">★ Premium</span>
+                <% } else { %>
+                    <%= booking.roomType %>
+                <% } %>
+            </td>
+            <td><%= booking.checkInDate.toDateString() %></td>
+            <td>
+                <a href="/bookings/edit/<%= booking._id %>" class="btn-edit" style="background-color: #4CAF50; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none; margin-right: 5px;">Update</a>
+                
+                <a href="/bookings/delete/<%= booking._id %>" class="btn-delete" style="background-color: #ff4d4d; color: white; padding: 8px 15px; border-radius: 5px; text-decoration: none;">Check-Out</a>
+            </td>
+        </tr>
+    <% }); %>
+</tbody>
+            </table>
+        <% } else { %>
+            <div style="text-align: center; padding: 20px; font-size: 1.2rem; color: #666;">
+                No active bookings found.
+            </div>
+        <% } %>
+
+        <div style="text-align: center;">
+            <a href="/" class="btn-back">← Return to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

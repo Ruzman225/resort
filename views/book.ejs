@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Stay</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="booking-body"> <div class="form-container">
+        <h2>Reserve Your Suite</h2>
+        
+        <form action="/bookings" method="POST">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="guestName" placeholder="e.g. Rahul Sharma" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="rahul@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label>Select Room</label>
+                <select name="roomType">
+                    <option value="Standard">Standard Garden View</option>
+                    <option value="Premium">Premium Sea View (40% OFF)</option>
+                    <option value="Suite">Royal Suite</option>
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 15px;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Check-in Date</label>
+                    <input type="date" name="checkInDate" required>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Guests</label>
+                    <input type="number" name="guestsCount" min="1" max="5" value="2" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-gold" style="width: 100%;">CONFIRM BOOKING</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="/" style="color: #666; text-decoration: none; font-size: 0.9rem;">← Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>

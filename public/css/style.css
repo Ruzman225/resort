@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary-red: #800000;
+    --luxury-gold: #D4AF37;
+    --text-dark: #333;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- HOME PAGE STYLES --- */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background: rgba(0,0,0,0.6);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    color: var(--luxury-gold);
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--luxury-gold); }
+
+/* Main Content Layout */
+.content-wrapper {
+    display: flex;
+    justify-content: space-between; /* Spacing text left, card right */
+    align-items: center;
+    height: 100%;
+    padding: 0 80px;
+}
+
+.hero-text {
+    color: white;
+    max-width: 50%;
+}
+
+.hero-text h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+/* Offer Card (The Pop-up) */
+.offer-card {
+    background: rgba(128, 0, 0, 0.95); /* Deep Red */
+    border: 2px solid var(--luxury-gold);
+    padding: 40px;
+    width: 350px;
+    text-align: center;
+    color: var(--luxury-gold);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: slideIn 1s ease-out;
+}
+
+.offer-card h2 { font-family: 'Cinzel', serif; border-bottom: 1px solid var(--luxury-gold); padding-bottom: 10px; margin-bottom: 20px; }
+.offer-card .discount { font-size: 3rem; font-weight: bold; color: #FFF; margin: 10px 0; }
+
+.btn-gold {
+    background-color: var(--luxury-gold);
+    color: var(--primary-red);
+    padding: 15px 30px;
+    border: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-gold:hover { background-color: white; transform: scale(1.05); }
+
+/* --- BOOKING FORM PAGE STYLES --- */
+.booking-body {
+    background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1920&auto=format&fit=crop');
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 500px; /* Prevents it from being too wide */
+    box-shadow: 0 15px 25px rgba(0,0,0,0.5);
+    border-top: 5px solid var(--primary-red);
+}
+
+.form-container h2 {
+    text-align: center;
+    color: var(--primary-red);
+    font-family: 'Cinzel', serif;
+    margin-bottom: 30px;
+}
+
+/* The Fix for the Horizontal Mess */
+form {
+    display: flex;
+    flex-direction: column; /* Forces inputs to stack vertically */
+}
+
+.form-group { margin-bottom: 20px; }
+label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+input, select {
+    width: 100%; /* Forces input to take full width */
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+input:focus { border-color: var(--primary-red); outline: none; }
+
+/* Animation */
+@keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+/* --- ADMIN DASHBOARD STYLES --- */
+.admin-body {
+    background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1920&auto=format&fit=crop'); /* Same luxury background */
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    padding: 50px;
+}
+
+.dashboard-container {
+    background: rgba(255, 255, 255, 0.95);
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    border-top: 5px solid var(--primary-red);
+}
+
+.dashboard-title {
+    text-align: center;
+    color: var(--primary-red);
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+}
+
+/* Luxury Table Styling */
+.styled-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 1rem;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.styled-table thead tr {
+    background-color: var(--primary-red);
+    color: var(--luxury-gold);
+    text-align: left;
+}
+
+.styled-table th, .styled-table td {
+    padding: 15px 20px;
+}
+
+.styled-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+    border-bottom: 2px solid var(--primary-red);
+}
+
+/* Action Buttons */
+.btn-delete {
+    background-color: #ff4d4d;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #cc0000;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 20px;
+    color: #555;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- FIX FOR ACTION BUTTONS --- */
+.action-cell {
+    display: flex;             /* Use Flexbox to align items */
+    gap: 10px;                 /* Add space between buttons */
+    justify-content: center;   /* Center them in the cell */
+    white-space: nowrap;       /* FORCE text to stay on one line */
+}
+
+.btn-edit, .btn-delete {
+    padding: 8px 16px;         /* Comfortable padding */
+    display: inline-block;
+    min-width: 80px;           /* Ensure buttons have a standard minimum width */
+    text-align: center;
+}
+
